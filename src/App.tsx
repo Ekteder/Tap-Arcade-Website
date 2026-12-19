@@ -262,7 +262,7 @@ export default function App() {
                           <span aria-hidden="true">·</span>
                           <span>Arcade / Action</span>
                           <span aria-hidden="true">·</span>
-                          <span className="text-[#10B981]">100% Ad-Free</span>
+                          <span className="text-[#10B981]">Free to Play · Remove Ads Option</span>
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5 text-slate-500">
                           <span>{SITE_CONFIG.appVersion} Release</span>
@@ -291,7 +291,7 @@ export default function App() {
                       className="font-extrabold tracking-tight text-[#22252A] leading-[1.08] text-balance"
                       style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)' }}
                     >
-                      A Modern Reflex Arcade Experience. Fast, Tactile, and Completely Ad-Free.
+                      A Modern Reflex Arcade Experience. Fast, Tactile, and Pure Skill.
                     </h1>
 
                     {/* Subheadline */}
@@ -382,7 +382,7 @@ export default function App() {
                       Available on Google Play · Phone &amp; Tablet Supported
                     </p>
                     <h2 className="text-2xl md:text-3xl font-extrabold text-[#22252A] tracking-tight text-balance">
-                      Test Your Reflexes. Beat Your Best. Zero Ads. Pure Arcade.
+                      Test Your Reflexes. Beat Your Best. Pure Skill Arcade.
                     </h2>
                     <p className="text-sm text-slate-600 leading-relaxed">
                       Download <strong className="text-[#22252A]">{SITE_CONFIG.appName}</strong> (<code className="font-mono text-xs">{SITE_CONFIG.packageId}</code>) on {SITE_CONFIG.minAndroidVersion} devices. Experience 60 FPS Jetpack Compose Canvas responsiveness, 13 high-contrast cosmetic palettes, and complete data transparency.

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { HardDrive, Cloud, ShieldCheck, ChevronDown, FileText, Trash2 } from 'lucide-react';
-import { DIAMOND_PACKS, SUPPORT_FAQS } from '../data/tapArcadeData';
+import { DIAMOND_PACKS, REMOVE_ADS_IAP, REWARDED_BONUSES, SUPPORT_FAQS } from '../data/tapArcadeData';
 
 interface FairPlayEconomySectionProps {
   onNavigateCompliance: (page: 'privacy' | 'delete-account') => void;
@@ -24,7 +24,7 @@ export const FairPlayEconomySection: React.FC<FairPlayEconomySectionProps> = ({
           </h2>
           <p className="text-base text-slate-600 mt-2 leading-relaxed">
             Tap Arcade separates skill-earned local progression from server-verified cosmetic entitlements.
-            There are no advertisements, no tracking SDKs, no energy timers, and zero gameplay advantages sold for money.
+            Tap Arcade is free to play with Google AdMob ads, an optional one-time Remove Forced Ads upgrade, optional rewarded video bonuses, no energy timers, and zero pay-to-win cosmetic diamonds.
           </p>
         </div>
 
@@ -149,15 +149,15 @@ export const FairPlayEconomySection: React.FC<FairPlayEconomySectionProps> = ({
           </div>
         </div>
 
-        {/* 6 Consumable Google Play Billing Diamond Packs Table */}
-        <div className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 md:p-8 mb-14">
+        {/* 12 Consumable Google Play Billing Diamond Packs Table */}
+        <div className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 md:p-8 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <p className="text-xs font-mono text-slate-500">
                 Google Play Billing Library · Consumable One-Time SKUs
               </p>
               <h3 className="text-xl font-bold text-[#22252A] mt-0.5">
-                Six Consumable Diamond Pack Configurations
+                Twelve Consumable Diamond Packs (v1.1.0)
               </h3>
             </div>
             <div className="flex items-center gap-2 text-xs font-mono text-slate-600">
@@ -199,6 +199,55 @@ export const FairPlayEconomySection: React.FC<FairPlayEconomySectionProps> = ({
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+
+        {/* Remove Forced Ads Upgrade & Optional Rewarded Video Bonuses */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-14">
+          <div className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-mono text-slate-500">
+                  {REMOVE_ADS_IAP.type}
+                </span>
+                <span className="text-xs font-mono font-bold text-[#4A90E2] tabular-nums">
+                  {REMOVE_ADS_IAP.referenceUsd} ref.
+                </span>
+              </div>
+              <h3 className="text-xl font-bold text-[#22252A]">
+                {REMOVE_ADS_IAP.name}
+              </h3>
+              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                {REMOVE_ADS_IAP.description}
+              </p>
+            </div>
+            <div className="pt-4 mt-6 border-t border-slate-200/80 text-xs font-mono text-slate-500">
+              Product ID (SKU): <code className="text-[#22252A]">{REMOVE_ADS_IAP.sku}</code>
+            </div>
+          </div>
+
+          <div className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-mono text-slate-500">
+                  Google AdMob · Opt-In Only
+                </span>
+                <span className="text-xs font-mono font-semibold text-emerald-700">
+                  {REWARDED_BONUSES.length} Bonuses
+                </span>
+              </div>
+              <h3 className="text-xl font-bold text-[#22252A]">
+                Optional Rewarded Video Bonuses
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+                {REWARDED_BONUSES.map((bonus) => (
+                  <li key={bonus}>{bonus}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="pt-4 mt-6 border-t border-slate-200/80 text-xs font-mono text-slate-500">
+              Manage consent anytime via Profile → Ad Privacy Settings (Google UMP).
+            </div>
           </div>
         </div>
 
@@ -268,7 +317,7 @@ export const FairPlayEconomySection: React.FC<FairPlayEconomySectionProps> = ({
               </h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Complete disclosure of Google Sign-In identity fields, Cloud Firestore diamond &amp; receipt storage,
-                local-only Jetpack DataStore separation, and zero third-party ad tracking.
+                local-only Jetpack DataStore separation, Google AdMob advertising &amp; UMP consent controls, and account deletion rights.
               </p>
               <a
                 href="/privacy"

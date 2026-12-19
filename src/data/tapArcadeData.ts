@@ -210,11 +210,25 @@ export interface DiamondPackItem {
 
 export const DIAMOND_PACKS: DiamondPackItem[] = [
   {
+    sku: 'taparcade_diamonds_50',
+    tierName: 'Micro Pouch',
+    diamonds: 50,
+    referenceUsd: '$0.50',
+    unlocksNote: 'Unlocks Neon Pulse (50)',
+  },
+  {
     sku: 'taparcade_diamonds_70',
     tierName: 'Starter Pouch',
     diamonds: 70,
     referenceUsd: '$0.99',
-    unlocksNote: 'Unlocks Neon Pulse (50) or Crimson (70)',
+    unlocksNote: 'Unlocks Crimson (70) or Neon Pulse (50)',
+  },
+  {
+    sku: 'taparcade_diamonds_100',
+    tierName: 'Spark Pack',
+    diamonds: 100,
+    referenceUsd: '$1.01',
+    unlocksNote: 'Covers Neon Pulse (50) + progress toward next tier',
   },
   {
     sku: 'taparcade_diamonds_150',
@@ -224,6 +238,20 @@ export const DIAMOND_PACKS: DiamondPackItem[] = [
     unlocksNote: 'Unlocks Cyber Grid (150) or 2 starter themes',
   },
   {
+    sku: 'taparcade_diamonds_200',
+    tierName: 'Pulse Bundle',
+    diamonds: 200,
+    referenceUsd: '$2.01',
+    unlocksNote: 'Unlocks Aurora (160) or Cyber Grid (150)',
+  },
+  {
+    sku: 'taparcade_diamonds_300',
+    tierName: 'Gold Tier Pack',
+    diamonds: 300,
+    referenceUsd: '$4.01',
+    unlocksNote: 'Unlocks Gold Rush (300), Ember (275), or Galaxy (250)',
+  },
+  {
     sku: 'taparcade_diamonds_400',
     tierName: 'Arcade Bundle',
     diamonds: 400,
@@ -231,26 +259,57 @@ export const DIAMOND_PACKS: DiamondPackItem[] = [
     unlocksNote: 'Unlocks Holographic (400), Gold Rush (300), or Galaxy (250)',
   },
   {
-    sku: 'taparcade_diamonds_800',
+    sku: 'taparcade_diamonds_500',
+    tierName: 'Void Pack',
+    diamonds: 500,
+    referenceUsd: '$5.01',
+    unlocksNote: 'Unlocks Void (500) or multiple mid-tier themes',
+  },
+  {
+    sku: 'taparcade_diamonds_800_v2',
     tierName: 'Theme Vault',
     diamonds: 800,
     referenceUsd: '$9.99',
     unlocksNote: 'Unlocks Void (500) + Gold Rush (300)',
   },
   {
-    sku: 'taparcade_diamonds_1200',
+    sku: 'taparcade_diamonds_1000',
+    tierName: 'Collector Pack',
+    diamonds: 1000,
+    referenceUsd: '$10.01',
+    unlocksNote: 'Unlocks up to 5 Premium Themes',
+  },
+  {
+    sku: 'taparcade_diamonds_1200_v2',
     tierName: 'Master Chest',
     diamonds: 1200,
     referenceUsd: '$14.99',
     unlocksNote: 'Unlocks up to 6 Premium Themes',
   },
   {
-    sku: 'taparcade_diamonds_2000',
+    sku: 'taparcade_diamonds_2000_v2',
     tierName: 'Complete Studio Pack',
     diamonds: 2000,
     referenceUsd: '$24.99',
-    unlocksNote: 'Covers all 9 Premium Themes (2,155 total)',
+    unlocksNote: 'Covers nearly all 9 Premium Themes (2,155 total)',
   },
+];
+
+export const REMOVE_ADS_IAP = {
+  sku: 'taparcade_remove_ads',
+  name: 'Remove Forced Ads',
+  referenceUsd: '$2.99',
+  type: 'Non-Consumable One-Time Purchase',
+  description:
+    'Permanently disables Banner, Interstitial, and App Open ads while keeping optional Rewarded video bonuses available.',
+} as const;
+
+export const REWARDED_BONUSES: string[] = [
+  'Second-Chance Revive (+1 life)',
+  'Game Over 2x Coins',
+  'Free +100 Coins',
+  '1-Run Premium Theme Trial',
+  'Optional +10% Post-Purchase Bonus Diamonds',
 ];
 
 export interface GalleryMediaItem {
@@ -562,6 +621,11 @@ export const SUPPORT_FAQS: FaqItem[] = [
     question: 'Do Premium Themes or Diamonds give any gameplay advantage?',
     answer:
       'Never. All 13 themes are 100% cosmetic colorways. Target sizes (64.dp), spawn intervals, lifetime curves, and scoring (+10 pts per target) are identical across every theme.',
+  },
+  {
+    question: 'How do ads and the Remove Forced Ads upgrade work?',
+    answer:
+      'Tap Arcade v1.1.0 is free to play and displays Google AdMob ads (Banner, Interstitial, App Open, and optional Rewarded video bonuses). Purchasing the one-time Remove Forced Ads upgrade (taparcade_remove_ads) permanently disables Banner, Interstitial, and App Open ads while keeping optional Rewarded video bonuses available. Where required by law, you can review or update your ad consent preferences anytime via Profile → Ad Privacy Settings (Google UMP).',
   },
   {
     question: 'Why are Coins and Career Statistics lost if I uninstall the app?',

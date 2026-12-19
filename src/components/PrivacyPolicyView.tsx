@@ -65,7 +65,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
         {/* Unabridged Legal Content */}
         <article className="py-8 space-y-10 text-[15px] text-slate-700 leading-relaxed">
           {/* 1. Introduction */}
-          <section className="space-y-3">
+          <section id="introduction" className="space-y-3">
             <h2 className="text-xl font-bold text-[#22252A]">
               1. Introduction &amp; Scope
             </h2>
@@ -82,12 +82,12 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
           </section>
 
           {/* 2. Information We Collect */}
-          <section className="space-y-4">
+          <section id="information-we-collect" className="space-y-4">
             <h2 className="text-xl font-bold text-[#22252A]">
               2. Information We Collect
             </h2>
 
-            <div className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 space-y-3">
+            <div id="google-sign-in" className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 space-y-3">
               <h3 className="text-base font-bold text-[#22252A]">
                 A. Information You Provide via Google Sign-In
               </h3>
@@ -107,7 +107,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               </p>
             </div>
 
-            <div className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 space-y-3">
+            <div id="server-side-game-data" className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 space-y-3">
               <h3 className="text-base font-bold text-[#22252A]">
                 B. Server-Side Game Data (Cloud Firestore)
               </h3>
@@ -127,7 +127,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               </ul>
             </div>
 
-            <div className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 space-y-3">
+            <div id="on-device-data" className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 space-y-3">
               <h3 className="text-base font-bold text-[#22252A]">
                 C. On-Device Local Data (Jetpack DataStore Only)
               </h3>
@@ -144,31 +144,57 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
                 This local data is not accessible to {SITE_CONFIG.developerName} and is permanently erased if you delete your account in-app, uninstall the App, or clear its local storage.
               </p>
             </div>
+            <div
+              id="advertising-and-consent"
+              className="bg-[#F4F6F8] rounded-2xl border border-slate-200 border-l-4 border-l-[#6750A4] p-6 space-y-3"
+            >
+              <h3 className="text-base font-bold text-[#22252A]">
+                D. Advertising &amp; Consent (Google AdMob &amp; UMP)
+              </h3>
+              <p className="text-sm">
+                {SITE_CONFIG.appName} displays ads served by <strong className="text-[#22252A]">Google AdMob</strong> (including Banner, Interstitial, App Open, and optional Rewarded video ads) to support the free app experience. Users who purchase <strong className="text-[#22252A]">Remove Forced Ads</strong> disable Banner, Interstitial, and App Open ads while keeping optional Rewarded video ads available.
+              </p>
+              <p className="text-sm">
+                When serving ads, Google AdMob and its partners may collect and process:
+              </p>
+              <ul className="list-disc pl-5 text-sm space-y-1">
+                <li>
+                  <strong className="text-[#22252A]">Google Advertising ID (<code className="font-mono text-xs">AD_ID</code>)</strong> and device/app identifiers
+                </li>
+                <li>
+                  <strong className="text-[#22252A]">Coarse diagnostic and interaction data</strong> (ad impressions, clicks, crash/performance metrics)
+                </li>
+                <li>
+                  <strong className="text-[#22252A]">IP address</strong> (used to estimate general region/country and serve compliant ads)
+                </li>
+              </ul>
+              <p className="text-sm">
+                Where required by law (such as the EEA, UK, Switzerland, and applicable U.S. states), {SITE_CONFIG.appName} presents a consent dialog via <strong className="text-[#22252A]">Google&apos;s User Messaging Platform (UMP)</strong>. You can review or update your consent choices anytime under <strong className="text-[#22252A]">Profile → Ad Privacy Settings</strong> when applicable.
+              </p>
+            </div>
           </section>
 
           {/* 3. What We Do NOT Collect */}
-          <section className="space-y-3">
+          <section id="what-we-do-not-collect" className="space-y-3">
             <h2 className="text-xl font-bold text-[#22252A]">
               3. What We Do NOT Collect
             </h2>
             <p>
-              {SITE_CONFIG.appName} is 100% ad-free and privacy-minimal. We do <strong className="text-[#22252A]">not</strong> collect:
+              We do <strong className="text-[#22252A]">not</strong> collect:
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-sm">
-              <li>Advertising IDs (AAID / GAID) or device identifiers for advertising or monetization</li>
-              <li>Precise or approximate GPS / network location data</li>
+              <li>Precise GPS location data</li>
               <li>Camera, microphone, photo library, or contacts data</li>
-              <li>Behavioral profiling or cross-app tracking data</li>
-              <li>Any data through third-party advertising networks or behavioral analytics SDKs</li>
+              <li>Payment card or bank account details (handled exclusively by Google Play Billing)</li>
             </ul>
           </section>
 
           {/* 4. How We Use Your Information */}
-          <section className="space-y-3">
+          <section id="how-we-use-your-information" className="space-y-3">
             <h2 className="text-xl font-bold text-[#22252A]">
               4. How We Use Your Information
             </h2>
-            <p>We use the information we collect strictly to:</p>
+            <p>We use the information we collect to:</p>
             <ul className="list-disc pl-5 space-y-1.5 text-sm">
               <li>
                 <strong className="text-[#22252A]">Authenticate</strong> your identity via Google Sign-In and provide secure access to the App
@@ -177,24 +203,33 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
                 <strong className="text-[#22252A]">Synchronize</strong> your diamond balance and owned premium themes across sessions and devices
               </li>
               <li>
-                <strong className="text-[#22252A]">Verify and fulfill</strong> consumable in-app diamond purchases via Google Play Billing and atomic Firestore transactions
+                <strong className="text-[#22252A]">Verify and fulfil</strong> in-app purchases via the Google Play Developer API and atomic Firestore transactions
               </li>
               <li>
                 <strong className="text-[#22252A]">Maintain purchase records</strong> for financial accountability, idempotency, and mandatory tax/audit compliance
               </li>
+              <li>
+                <strong className="text-[#22252A]">Improve the App</strong> using aggregate, non-identifiable usage patterns (no individual profiling)
+              </li>
             </ul>
             <p className="text-sm">
-              We do <strong className="text-[#22252A]">not</strong> sell, rent, or share your personal information with third parties for advertising or marketing purposes.
+              We do <strong className="text-[#22252A]">not</strong> sell your personal information directly. Advertising data processed by Google AdMob is governed by your consent preferences (via Google UMP where required) and Google&apos;s Privacy Policy.
             </p>
           </section>
 
           {/* 5. Data Storage & Third-Party Services */}
-          <section className="space-y-4">
+          <section id="third-party-services" className="space-y-4">
             <h2 className="text-xl font-bold text-[#22252A]">
               5. Data Storage, Security &amp; Third-Party Services (Google LLC)
             </h2>
             <p>
-              Your server-side data is stored on <strong className="text-[#22252A]">Firebase Cloud Firestore</strong>, operated by Google LLC, employing encryption in transit (TLS) and encryption at rest. {SITE_CONFIG.appName} uses only the following first-party infrastructure services provided by <strong className="text-[#22252A]">Google LLC</strong>:
+              Your server-side data is stored on <strong className="text-[#22252A]">Firebase Cloud Firestore</strong>, operated by Google LLC, with servers located primarily in the United States. Firebase infrastructure employs industry-standard security measures including encryption in transit (TLS) and encryption at rest. We implement reasonable technical and organizational safeguards to protect your data; however, no method of electronic storage or transmission is 100% secure.
+            </p>
+            <p className="text-sm">
+              {SITE_CONFIG.appName} requires an active internet connection at all times. There is no offline or guest mode.
+            </p>
+            <p className="text-sm">
+              {SITE_CONFIG.appName} uses the following third-party services provided by <strong className="text-[#22252A]">Google LLC</strong>:
             </p>
 
             <div className="overflow-x-auto bg-[#F4F6F8] rounded-xl border border-slate-200">
@@ -208,19 +243,27 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
                 <tbody className="divide-y divide-slate-200 bg-white">
                   <tr>
                     <td className="py-3 px-4 font-semibold text-[#22252A]">Firebase Authentication</td>
-                    <td className="py-3 px-4 text-slate-600">Secure Google Sign-In (Credential Manager) &amp; account lifecycle management</td>
+                    <td className="py-3 px-4 text-slate-600">Secure Google Sign-In (Credential Manager) &amp; account management</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-semibold text-[#22252A]">Firebase Cloud Firestore</td>
-                    <td className="py-3 px-4 text-slate-600">Owner-isolated storage of diamond balance, premium theme entitlements, and receipt ledgers</td>
+                    <td className="py-3 px-4 text-slate-600">Server-side storage of account, diamond balance, premium theme entitlements, and receipt ledgers</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-semibold text-[#22252A]">Firebase Cloud Functions</td>
-                    <td className="py-3 px-4 text-slate-600">Serverless backend purchase verification and account lifecycle processing</td>
+                    <td className="py-3 px-4 text-slate-600">Backend processing logic (e.g., purchase verification) and account lifecycle processing</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-semibold text-[#22252A]">Google Play Billing</td>
-                    <td className="py-3 px-4 text-slate-600">Processing and consuming optional one-time diamond packs</td>
+                    <td className="py-3 px-4 text-slate-600">Processing and verifying in-app purchases</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-[#22252A]">Google AdMob</td>
+                    <td className="py-3 px-4 text-slate-600">Serving Banner, Interstitial, App Open, and Rewarded video ads</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-[#22252A]">Google User Messaging Platform (UMP)</td>
+                    <td className="py-3 px-4 text-slate-600">Managing user privacy consent for personalized/non-personalized ads</td>
                   </tr>
                 </tbody>
               </table>
@@ -241,20 +284,23 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
           </section>
 
           {/* 6. In-App Purchases */}
-          <section className="space-y-3">
+          <section id="in-app-purchases" className="space-y-3">
             <h2 className="text-xl font-bold text-[#22252A]">
               6. In-App Purchases
             </h2>
             <p>
-              {SITE_CONFIG.appName} offers six optional <strong className="text-[#22252A]">diamond pack</strong> purchases (<code className="font-mono text-xs">taparcade_diamonds_70</code> through <code className="font-mono text-xs">taparcade_diamonds_2000</code>). All packs are consumable, one-time purchases with no subscriptions or recurring billing. Diamonds are used exclusively to unlock cosmetic themes and confer zero gameplay advantages.
+              {SITE_CONFIG.appName} offers 12 optional <strong className="text-[#22252A]">diamond pack</strong> purchases (<code className="font-mono text-xs">taparcade_diamonds_50</code> through <code className="font-mono text-xs">taparcade_diamonds_2000_v2</code>) as consumable, one-time purchases, plus an optional one-time non-consumable <strong className="text-[#22252A]">Remove Forced Ads</strong> upgrade (<code className="font-mono text-xs">taparcade_remove_ads</code>). There are no subscriptions or recurring billing. Diamonds are used exclusively to unlock cosmetic themes and confer zero gameplay advantages.
             </p>
             <p>
-              All payment transactions are processed directly by <strong className="text-[#22252A]">Google Play Billing</strong>. {SITE_CONFIG.developerName} never sees, collects, or stores your credit card, debit card, or banking details.
+              All payment transactions are processed directly by <strong className="text-[#22252A]">Google Play Billing</strong>. Purchase verification is performed server-side via the Google Play Developer API to ensure secure and accurate delivery of purchased items. {SITE_CONFIG.developerName} never sees, collects, or stores your credit card, debit card, or banking details.
+            </p>
+            <p>
+              Purchase records (Order ID, product ID, diamonds granted, and your email) are retained in our database for financial and tax/audit purposes even after account deletion, with your personally identifiable information removed as described below.
             </p>
           </section>
 
           {/* 7. Your Rights & Account Deletion */}
-          <section className="space-y-3">
+          <section id="deleting-your-account" className="space-y-3">
             <h2 className="text-xl font-bold text-[#22252A]">
               7. Your Rights &amp; In-App Account Deletion
             </h2>
@@ -288,7 +334,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
           </section>
 
           {/* 8. Children's Privacy & Changes */}
-          <section className="space-y-3">
+          <section id="childrens-privacy" className="space-y-3">
             <h2 className="text-xl font-bold text-[#22252A]">
               8. Children&apos;s Privacy &amp; Policy Updates
             </h2>
@@ -296,12 +342,12 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               {SITE_CONFIG.appName} is <strong className="text-[#22252A]">not directed at children under the age of 13</strong>. We do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected such information, please contact us immediately so we can delete it promptly.
             </p>
             <p>
-              We may update this Privacy Policy from time to time. When we do, we will revise the &ldquo;Last Updated&rdquo; date at the top of this page.
+              We may update this Privacy Policy from time to time. When we do, we will revise the &ldquo;Last Updated&rdquo; date at the top of this page. For material changes, we will provide notice via the App or the Play Store listing. Your continued use of {SITE_CONFIG.appName} after any changes constitutes your acceptance of the revised policy.
             </p>
           </section>
 
           {/* 9. Contact Information */}
-          <section className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 space-y-2">
+          <section id="contact-us" className="bg-[#F4F6F8] rounded-2xl border border-slate-200 p-6 space-y-2">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
               <Shield className="w-4 h-4 text-[#4A90E2]" />
               <span>Official Developer Contact</span>
@@ -327,6 +373,10 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               </p>
             </div>
           </section>
+
+          <footer className="pt-6 border-t border-slate-200 text-xs text-slate-500 italic leading-relaxed">
+            This Privacy Policy is provided for informational purposes and does not constitute legal advice. We recommend consulting a qualified legal professional to ensure compliance with all applicable laws and regulations in your jurisdiction.
+          </footer>
         </article>
       </div>
     </div>
